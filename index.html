@@ -36,16 +36,16 @@ html,body,button,input,select,textarea,label,span,div,p,h1,h2,h3,h4,h5,h6,small,
 /* 統一刮區數字字型：與表首圖片及上層 CSS 分離 */
 .sheet .grid .cell{font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif!important;font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:0}
 /* 在網頁內可編輯的矢量文字表首：直接依照價格版樣式排法 */
-.designed-header{--logo-w:18%;--design-title-size:56px;--design-notice-size:18px;--design-bottom-size:22px;--design-main-size:40px;--design-tag-size:11px;--design-rule-size:2px;--design-h:34mm;height:var(--design-h);background:#fff;position:relative;overflow:hidden;line-height:1.05!important;border:0;color:#080808}
+.designed-header{--logo-w:18%;--design-title-size:36px;--design-notice-size:15px;--design-bottom-size:18px;--design-main-size:30px;--design-tag-size:11px;--design-rule-size:2px;--design-h:34mm;height:var(--design-h);background:#fff;position:relative;overflow:hidden;line-height:1.05!important;border:0;color:#080808}
 .designed-header .design-logo,.designed-header .design-notice,.designed-header .design-center,.designed-header .design-rule,.designed-header .design-left,.designed-header .design-right,.designed-header .design-main,.designed-header .header-tag{position:absolute;margin:0;padding:0}
 .designed-header .design-logo{left:1.2%;top:5%;width:var(--logo-w);height:78%;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .designed-header .design-logo img{width:100%;height:100%;object-fit:contain}
-.designed-header .design-notice{left:calc(var(--logo-w) + 5.5%);top:3%;font-size:var(--design-notice-size);font-weight:900;text-align:left;white-space:nowrap}
-.designed-header .design-center{left:calc(var(--logo-w) + 10%);right:2.5%;top:1%;text-align:center;font-size:var(--design-title-size);font-weight:900;line-height:1.03;white-space:pre-wrap}
-.designed-header .design-rule{left:calc(var(--logo-w) + 2.2%);right:2.2%;top:48.3%;height:var(--design-rule-size);background:#111}
-.designed-header .design-left{left:calc(var(--logo-w) + 2.2%);top:52.8%;width:16%;font-size:var(--design-bottom-size);font-weight:900;text-align:left;line-height:1.05}
-.designed-header .design-right{left:59%;right:3%;top:52.8%;font-size:var(--design-bottom-size);font-weight:900;text-align:center;line-height:1.05}
-.designed-header .design-main{left:calc(var(--logo-w) + 6.5%);right:3%;top:68.5%;font-size:var(--design-main-size);font-weight:900;text-align:center;line-height:1.04;white-space:pre-wrap}
+.designed-header .design-notice{left:var(--details-left);top:4%;font-size:var(--design-notice-size);font-weight:900;text-align:left;white-space:nowrap}
+.designed-header .design-center{left:calc(var(--details-left) + 6%);right:2.0%;top:7%;text-align:center;font-size:var(--design-title-size);font-weight:900;line-height:1.03;white-space:nowrap}
+.designed-header .design-rule{left:var(--details-left);right:2.2%;top:47.5%;height:var(--design-rule-size);background:#111}
+.designed-header .design-left{left:var(--details-left);top:53.6%;width:22%;font-size:var(--design-bottom-size);font-weight:900;text-align:left;line-height:1.05}
+.designed-header .design-right{left:61.3%;right:auto;top:53.6%;font-size:var(--design-bottom-size);font-weight:900;text-align:left;line-height:1.05}
+.designed-header .design-main{left:calc(var(--details-left) + 5.5%);right:auto;top:68.5%;font-size:var(--design-main-size);font-weight:900;text-align:left;line-height:1.04;white-space:nowrap}
 .designed-header .header-tag{bottom:1%;font-size:var(--design-tag-size);background:none!important;line-height:1.1}
 .designed-header .header-tag.left{left:2.3%}
 .designed-header .header-tag.right{right:1%}
@@ -83,7 +83,7 @@ html,body,button,input,select,option,textarea,label,span,div,p,h1,h2,h3,h4,h5,h6
 <div id="originalOptions"><div class="toggles"><label><input id="freeOrder" type="checkbox" checked> 顯示免單</label><label><input id="smallPrize" type="checkbox" checked> 顯示小賞折抵</label></div><div class="helper" style="margin-top:7px">失控表首：關閉「小賞折抵」時使用第三張圖片；開啟時顯示原有表首，並依免單開關切換。</div></div>
 
 <div id="designOptions" hidden>
- <div class="helper" style="margin:8px 0">價格版範例會依你提供的圖作為預設邏輯。賞項／中獎號碼、下方主文字與分隔線都可獨立調整，預覽與列印一致。</div>
+ <div class="helper" style="margin:8px 0">預設排版依照範例：左側圖片，價格與賞項靠左對齊，上方標題，下方中獎號碼與商品名稱。</div>
  <label class="field">左側圖片／Logo
    <div class="file-row"><label class="file-btn" for="designLogoFile">上傳圖片</label><input id="designLogoFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><span id="designLogoStatus" class="file-status">未設定</span></div>
  </label>
@@ -92,9 +92,9 @@ html,body,button,input,select,option,textarea,label,span,div,p,h1,h2,h3,h4,h5,h6
  <label class="field">左上小字<input id="designNotice" type="text" value="價格"></label>
  <div class="cols"><label class="field">下方左側文字<input id="designLeft" type="text" value="賞項"></label><label class="field">下方右側文字<input id="designRight" type="text" value="中獎號碼"></label></div><label class="field">下方主文字<input id="designMain" type="text" value="UX-00 榮耀藍武神"></label>
  
- <div class="cols"><label class="field">Logo 寬度（%）<input id="designLogoWidth" type="number" min="0" max="45" value="18"></label><label class="field">主標題大小（px）<input id="designTitleSize" type="number" min="12" max="90" value="56"></label></div>
- <div class="cols"><label class="field">左上小字大小（px）<input id="designNoticeSize" type="number" min="8" max="72" value="18"></label><label class="field">賞項／號碼標題大小（px）<input id="designBottomSize" type="number" min="8" max="72" value="22"></label></div>
- <div class="cols"><label class="field">下方主文字大小（px）<input id="designMainSize" type="number" min="10" max="96" value="40"></label><label class="field">抽數／流水號大小（px）<input id="designTagSize" type="number" min="8" max="72" value="11"></label></div>
+ <div class="cols"><label class="field">Logo 寬度（%）<input id="designLogoWidth" type="number" min="0" max="45" value="18"></label><label class="field">主標題大小（px）<input id="designTitleSize" type="number" min="12" max="90" value="36"></label></div>
+ <div class="cols"><label class="field">左上小字大小（px）<input id="designNoticeSize" type="number" min="8" max="72" value="15"></label><label class="field">賞項／號碼標題大小（px）<input id="designBottomSize" type="number" min="8" max="72" value="18"></label></div>
+ <div class="cols"><label class="field">下方主文字大小（px）<input id="designMainSize" type="number" min="10" max="96" value="30"></label><label class="field">抽數／流水號大小（px）<input id="designTagSize" type="number" min="8" max="72" value="11"></label></div>
  <div class="cols"><label class="field">分隔線粗細（px）<input id="designRuleSize" type="number" min="1" max="8" value="2"></label><label class="field">表首高度（毫米）<input id="designHeight" type="number" min="15" max="70" value="34"></label></div>
  <div class="buttons"><button type="button" class="secondary" id="designReset">重設價格版</button></div>
  <p class="helper">線上設計已直接採用價格版排法。只保留常用欄位，避免太多細項看不懂；右側預覽與列印一致。</p>
@@ -156,20 +156,20 @@ for(const [key,el]of Object.entries(els)){if(key==='headerFile')continue;const e
 /* 設計器：可編輯文字由 textContent 輸出，Logo 以物件 URL 預覽 */
 const designFields=['designTitle','designNotice','designLeft','designRight','designMain','designLogoWidth','designTitleSize','designNoticeSize','designBottomSize','designMainSize','designTagSize','designRuleSize','designHeight'];
 let designLogoUrl=null;
-const designStorageKey='kuji_design_editor_v3';
+const designStorageKey='kuji_design_editor_v4';
 function loadDesign(){try{const d=JSON.parse(storage.get(designStorageKey)||'{}');for(const id of designFields){if(Object.prototype.hasOwnProperty.call(d,id)&&$(id))$(id).value=d[id]}}catch{}}
 function saveDesign(){const d={};for(const id of designFields)d[id]=$(id).value;storage.set(designStorageKey,JSON.stringify(d));}
 function designValue(id){return (($(id)?.value)||'').slice(0,200)}
 
 function createDesignedHeader(index,count){
  const h=document.createElement('div');h.className='header-wrap designed-header';
- const ht=clamp($('designHeight').value,15,70,34),lw=clamp($('designLogoWidth').value,0,45,18),titleSize=clamp($('designTitleSize').value,12,90,56);
+ const ht=clamp($('designHeight').value,15,70,34),lw=clamp($('designLogoWidth').value,0,45,18),titleSize=clamp($('designTitleSize').value,12,90,36);
  h.style.setProperty('--design-h',ht+'mm');
- h.style.setProperty('--logo-w',lw+'%');
+ h.style.setProperty('--logo-w',lw+'%');h.style.setProperty('--details-left',Math.max(23.6,lw+4)+'%');
  h.style.setProperty('--design-title-size',titleSize+'px');
- h.style.setProperty('--design-notice-size',clamp($('designNoticeSize').value,8,72,18)+'px');
- h.style.setProperty('--design-bottom-size',clamp($('designBottomSize').value,8,72,22)+'px');
- h.style.setProperty('--design-main-size',clamp($('designMainSize').value,10,96,40)+'px');
+ h.style.setProperty('--design-notice-size',clamp($('designNoticeSize').value,8,72,15)+'px');
+ h.style.setProperty('--design-bottom-size',clamp($('designBottomSize').value,8,72,18)+'px');
+ h.style.setProperty('--design-main-size',clamp($('designMainSize').value,10,96,30)+'px');
  h.style.setProperty('--design-tag-size',clamp($('designTagSize').value,8,72,11)+'px');
  h.style.setProperty('--design-rule-size',clamp($('designRuleSize').value,1,8,2)+'px');
  const logo=document.createElement('div');logo.className='design-logo';
@@ -189,7 +189,7 @@ function createDesignedHeader(index,count){
 for(const id of designFields)$(id).addEventListener('input',()=>{saveDesign();generate()});
 $('designLogoFile').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(!['image/png','image/jpeg','image/webp','image/gif'].includes(f.type)){alert('請上傳 PNG、JPG、WebP 或 GIF 圖片');return}replaceLogoBlob(f);generate();setStatus('正在保存 Logo…');putImg('designLogo',f).then(()=>setStatus('Logo 已保存在此瀏覽器。')).catch(()=>setStatus('Logo 儲存失敗，本次仍可使用。'))});
 $('designClearLogo').onclick=()=>{replaceLogoBlob(null);$('designLogoFile').value='';generate();deleteImg('designLogo').catch(()=>setStatus('Logo 已從畫面移除，但本機儲存資料清除失敗。'))};
-$('designReset').onclick=()=>{for(const [k,v]of Object.entries({designTitle:'一抽150元　三抽400元',designNotice:'價格',designLeft:'賞項',designRight:'中獎號碼',designMain:'UX-00 榮耀藍武神',designLogoWidth:'18',designTitleSize:'56',designNoticeSize:'18',designBottomSize:'22',designMainSize:'40',designTagSize:'11',designRuleSize:'2',designHeight:'34'})) if($(k)) $(k).value=v;saveDesign();generate()};
+$('designReset').onclick=()=>{for(const [k,v]of Object.entries({designTitle:'一抽150元　三抽400元',designNotice:'價格',designLeft:'賞項',designRight:'中獎號碼',designMain:'UX-00 榮耀藍武神',designLogoWidth:'18',designTitleSize:'36',designNoticeSize:'15',designBottomSize:'18',designMainSize:'30',designTagSize:'11',designRuleSize:'2',designHeight:'34'})) if($(k)) $(k).value=v;saveDesign();generate()};
 
 loadDesign();loadSettings();generate({reshuffle:false});restoreImages();
 </script></body></html>
