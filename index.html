@@ -41,17 +41,29 @@ html,body,button,input,select,textarea,label,span,div,p,h1,h2,h3,h4,h5,h6,small,
 .designed-header .design-logo{width:var(--logo-w);max-width:45%;display:flex;align-items:center;justify-content:center;flex:0 0 var(--logo-w);overflow:hidden}
 .designed-header .design-logo img{width:100%;height:100%;object-fit:contain}
 .designed-header .design-center{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--design-title-size);font-weight:900;line-height:1.1;overflow:hidden;overflow-wrap:anywhere}
-.designed-header .design-notice{flex:0 0 24%;font-size:clamp(10px,1.2vw,18px);display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;overflow-wrap:anywhere}
+.designed-header .design-notice{flex:0 0 24%;font-size:var(--design-notice-size,18px);display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;overflow-wrap:anywhere}
 .designed-header .design-rule{height:2px;background:#111;flex:0 0 2px}
-.designed-header .design-bottom{display:flex;min-height:0;flex:1;align-items:center;gap:1%;padding:0 1%;font-weight:900;font-size:clamp(12px,2vw,26px)}
-.designed-header .design-version{width:var(--logo-w);flex:0 0 var(--logo-w);font-size:clamp(9px,1.2vw,17px);align-self:center;text-align:right;padding-right:4px}
+.designed-header .design-bottom{display:flex;min-height:0;flex:1;align-items:center;gap:1%;padding:0 1%;font-weight:900;font-size:var(--design-bottom-size,26px)}
+.designed-header .design-version{width:var(--logo-w);flex:0 0 var(--logo-w);font-size:var(--design-version-size,17px);align-self:center;text-align:right;padding-right:4px}
 .designed-header .design-left{flex:1;text-align:left;overflow-wrap:anywhere}
 .designed-header .design-right{flex:1;text-align:center;overflow-wrap:anywhere}
-.designed-header .header-tag{font-size:11px;bottom:0;background:rgba(255,255,255,.82)}
+.designed-header .header-tag{font-size:var(--design-tag-size,11px);bottom:0;background:rgba(255,255,255,.82)}
 .designed-header .header-tag.left{left:calc(var(--logo-w) + 1%)}
 .designed-header .header-tag.right{right:1%}
-@media print{.designed-header .design-notice{font-size:13px}.designed-header .design-bottom{font-size:20px}.designed-header .design-version{font-size:13px}}
 
+
+
+/* 線上設計：文字與圖片的位置可獨立控制；使用 px 保持列印與預覽一致 */
+.design-position-title{font-size:14px;margin:18px 0 7px;border-bottom:1px solid #e4e9f0;padding-bottom:7px}
+.designed-header .design-logo{transform:translate(var(--logo-x,0px),var(--logo-y,0px))}
+.designed-header .design-center{transform:translate(var(--title-x,0px),var(--title-y,0px))}
+.designed-header .design-notice{transform:translate(var(--notice-x,0px),var(--notice-y,0px))}
+.designed-header .design-left{transform:translate(var(--left-x,0px),var(--left-y,0px))}
+.designed-header .design-right{transform:translate(var(--right-x,0px),var(--right-y,0px))}
+.designed-header .header-tag.left{transform:translate(var(--count-x,0px),var(--count-y,0px))}
+.designed-header .header-tag.right{transform:translate(var(--code-x,0px),var(--code-y,0px))}
+.designed-header .design-rule.has-logo{margin-left:calc(var(--logo-w) + 2%)}
+.designed-header .design-bottom .design-spacer{width:var(--logo-w);flex:0 0 var(--logo-w)}
 /* 刮區數字專用：Nunito ExtraBold 字型直接內嵌，不依賴外部字型或 CDN */
 @font-face{font-family:"Kuji Nunito ExtraBold";src:url("data:font/woff2;base64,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") format("woff2");font-style:normal;font-weight:800 900;font-display:block;}
 .sheet .grid .cell,.sheet .grid .cell.empty{font-family:"Kuji Nunito ExtraBold"!important;font-weight:900!important;font-variant-numeric:tabular-nums;letter-spacing:0!important;font-synthesis:none!important;}
@@ -85,7 +97,7 @@ html,body,button,input,select,option,textarea,label,span,div,p,h1,h2,h3,h4,h5,h6
 <div id="originalOptions"><div class="toggles"><label><input id="freeOrder" type="checkbox" checked> 顯示免單</label><label><input id="smallPrize" type="checkbox" checked> 顯示小賞折抵</label></div><div class="helper" style="margin-top:7px">失控表首：關閉「小賞折抵」時使用第三張圖片；開啟時顯示原有表首，並依免單開關切換。</div></div>
 
 <div id="designOptions" hidden>
- <div class="helper" style="margin:8px 0">可修改文字、替換左側圖片，並在右側即時查看列印效果。</div>
+ <div class="helper" style="margin:8px 0">文字大小與位置皆依輸入值套用在預覽和列印；若文字太大或位置移出表首，請調整尺寸、位移或表首高度。</div>
  <label class="field">左側圖片／Logo
    <div class="file-row"><label class="file-btn" for="designLogoFile">上傳圖片</label><input id="designLogoFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><span id="designLogoStatus" class="file-status">未設定（顯示預設圖）</span></div>
  </label>
@@ -93,11 +105,13 @@ html,body,button,input,select,option,textarea,label,span,div,p,h1,h2,h3,h4,h5,h6
  <label class="field">上方主標題<input id="designTitle" type="text" value="夾一刮一 A,B版選一版刮"></label>
  <label class="field">上方提醒文字<input id="designNotice" type="text" value="請勿偷刮多刮｜獎品皆現況出"></label>
  <div class="cols"><label class="field">下方左側文字<input id="designLeft" type="text" value="賞項"></label><label class="field">下方右側文字<input id="designRight" type="text" value="中獎號碼"></label></div>
- <label class="field">左下角版本字樣<input id="designVersion" type="text" value="A版"></label>
+ 
  <div class="cols"><label class="field">Logo 寬度（%）<input id="designLogoWidth" type="number" min="0" max="45" value="18"></label><label class="field">主標題大小（px）<input id="designTitleSize" type="number" min="12" max="90" value="32"></label></div>
- <label class="field">表首高度（毫米）<input id="designHeight" type="number" min="15" max="70" value="34"></label>
+ <div class="cols"><label class="field">提醒文字大小（px）<input id="designNoticeSize" type="number" min="8" max="72" value="18"></label><label class="field">賞項／號碼標題大小（px）<input id="designBottomSize" type="number" min="8" max="72" value="26"></label></div>
+<label class="field">抽數／流水號大小（px）<input id="designTagSize" type="number" min="8" max="72" value="11"></label>
+<label class="field">表首高度（毫米）<input id="designHeight" type="number" min="15" max="70" value="34"></label><h3 class="design-position-title">文字與圖片位置</h3><p class="helper">X：正數往右、負數往左；Y：正數往下、負數往上。單位 px，預覽與列印一致。</p><div class="cols"><label class="field">Logo X 位移（px）<input id="designLogoX" type="number" min="-250" max="250" value="0"></label><label class="field">Logo Y 位移（px）<input id="designLogoY" type="number" min="-250" max="250" value="0"></label></div><div class="cols"><label class="field">主標題 X 位移（px）<input id="designTitleX" type="number" min="-250" max="250" value="0"></label><label class="field">主標題 Y 位移（px）<input id="designTitleY" type="number" min="-250" max="250" value="0"></label></div><div class="cols"><label class="field">提醒文字 X 位移（px）<input id="designNoticeX" type="number" min="-250" max="250" value="0"></label><label class="field">提醒文字 Y 位移（px）<input id="designNoticeY" type="number" min="-250" max="250" value="0"></label></div><div class="cols"><label class="field">賞項 X 位移（px）<input id="designLeftX" type="number" min="-250" max="250" value="0"></label><label class="field">賞項 Y 位移（px）<input id="designLeftY" type="number" min="-250" max="250" value="0"></label></div><div class="cols"><label class="field">中獎號碼 X 位移（px）<input id="designRightX" type="number" min="-250" max="250" value="0"></label><label class="field">中獎號碼 Y 位移（px）<input id="designRightY" type="number" min="-250" max="250" value="0"></label></div><div class="cols"><label class="field">抽數 X 位移（px）<input id="designCountX" type="number" min="-250" max="250" value="0"></label><label class="field">抽數 Y 位移（px）<input id="designCountY" type="number" min="-250" max="250" value="0"></label></div><div class="cols"><label class="field">流水編碼 X 位移（px）<input id="designCodeX" type="number" min="-250" max="250" value="0"></label><label class="field">流水編碼 Y 位移（px）<input id="designCodeY" type="number" min="-250" max="250" value="0"></label></div>
  <div class="buttons"><button type="button" class="secondary" id="designPresetHS">套用鴻少文字</button><button type="button" class="secondary" id="designPresetGrid">套用格子文字</button><button type="button" class="secondary" id="designReset">重設編輯</button></div>
- <p class="helper">文字設定保留於本瀏覽器；上傳的 Logo 僅在本次開啟期間保留。右下角抽數和流水編碼由原有開關控制。</p>
+ <p class="helper">文字設定保留於本瀏覽器；上傳的 Logo 可在同一瀏覽器保存。右下角抽數和流水編碼由原有開關控制。</p>
 </div>
 <div id="customOptions" class="custom-options" hidden><label class="field">上傳表首圖片（PNG／JPG／WebP）<div class="file-row"><label for="headerFile" class="file-btn">選擇圖片</label><input id="headerFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><span id="fileStatus" class="file-status">尚未上傳</span></div></label><button class="secondary" id="clearCustom" type="button">移除已上傳圖片</button><div class="helper">上傳後自動儲存在目前瀏覽器，下次開啟同一網址會嘗試自動載入；清除網站資料或使用無痕模式可能遺失。</div></div>
 <div class="toggles" style="margin-top:12px"><label><input type="checkbox" id="showCount" checked> 顯示刮數</label><label><input type="checkbox" id="showCode" checked> 顯示流水編碼</label></div>
@@ -154,7 +168,7 @@ els.headerFile.addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)r
 for(const [key,el]of Object.entries(els)){if(key==='headerFile')continue;const ev=el.type==='checkbox'||el.tagName==='SELECT'?'change':'input';el.addEventListener(ev,()=>{if(key==='serial')storage.set(serialKey(),els.serial.value);generate()})}
 
 /* 設計器：可編輯文字由 textContent 輸出，Logo 以物件 URL 預覽 */
-const designFields=['designTitle','designNotice','designLeft','designRight','designVersion','designLogoWidth','designTitleSize','designHeight'];
+const designFields=['designTitle','designNotice','designLeft','designRight','designLogoWidth','designTitleSize','designNoticeSize','designBottomSize','designTagSize','designHeight','designLogoX','designLogoY','designTitleX','designTitleY','designNoticeX','designNoticeY','designLeftX','designLeftY','designRightX','designRightY','designCountX','designCountY','designCodeX','designCodeY'];
 let designLogoUrl=null;
 const designStorageKey='kuji_design_editor_v1';
 function loadDesign(){try{const d=JSON.parse(storage.get(designStorageKey)||'{}');for(const id of designFields){if(Object.prototype.hasOwnProperty.call(d,id)&&$(id))$(id).value=d[id]}}catch{}}
@@ -164,14 +178,32 @@ function createDesignedHeader(index,count){
  const h=document.createElement('div');h.className='header-wrap designed-header';
  const ht=clamp($('designHeight').value,15,70,34),lw=clamp($('designLogoWidth').value,0,45,18),fs=clamp($('designTitleSize').value,12,90,32);
  h.style.setProperty('--design-h',ht+'mm');h.style.setProperty('--logo-w',lw+'%');h.style.setProperty('--design-title-size',fs+'px');
+ h.style.setProperty('--design-notice-size',clamp($('designNoticeSize').value,8,72,18)+'px');
+ h.style.setProperty('--design-bottom-size',clamp($('designBottomSize').value,8,72,26)+'px');
+ 
+ h.style.setProperty('--design-tag-size',clamp($('designTagSize').value,8,72,11)+'px');
+ h.style.setProperty('--logo-x',clamp($('designLogoX').value,-250,250,0)+'px');
+ h.style.setProperty('--logo-y',clamp($('designLogoY').value,-250,250,0)+'px');
+ h.style.setProperty('--title-x',clamp($('designTitleX').value,-250,250,0)+'px');
+ h.style.setProperty('--title-y',clamp($('designTitleY').value,-250,250,0)+'px');
+ h.style.setProperty('--notice-x',clamp($('designNoticeX').value,-250,250,0)+'px');
+ h.style.setProperty('--notice-y',clamp($('designNoticeY').value,-250,250,0)+'px');
+ h.style.setProperty('--left-x',clamp($('designLeftX').value,-250,250,0)+'px');
+ h.style.setProperty('--left-y',clamp($('designLeftY').value,-250,250,0)+'px');
+ h.style.setProperty('--right-x',clamp($('designRightX').value,-250,250,0)+'px');
+ h.style.setProperty('--right-y',clamp($('designRightY').value,-250,250,0)+'px');
+ h.style.setProperty('--count-x',clamp($('designCountX').value,-250,250,0)+'px');
+ h.style.setProperty('--count-y',clamp($('designCountY').value,-250,250,0)+'px');
+ h.style.setProperty('--code-x',clamp($('designCodeX').value,-250,250,0)+'px');
+ h.style.setProperty('--code-y',clamp($('designCodeY').value,-250,250,0)+'px');
  const top=document.createElement('div');top.className='design-top';
  const logo=document.createElement('div');logo.className='design-logo';if(designLogoUrl){const img=document.createElement('img');img.src=designLogoUrl;img.alt='左側Logo';logo.appendChild(img)}
  const center=document.createElement('div');center.className='design-center';center.textContent=designValue('designTitle');
  const notice=document.createElement('div');notice.className='design-notice';notice.textContent=designValue('designNotice');
  top.append(logo,center,notice);
- const rule=document.createElement('div');rule.className='design-rule';
+ const rule=document.createElement('div');rule.className='design-rule'+(designLogoUrl?' has-logo':'');
  const bottom=document.createElement('div');bottom.className='design-bottom';
- for(const [cls,id] of [['design-version','designVersion'],['design-left','designLeft'],['design-right','designRight']]){const d=document.createElement('div');d.className=cls;d.textContent=designValue(id);bottom.appendChild(d)}
+ const spacer=document.createElement('div');spacer.className='design-spacer';bottom.appendChild(spacer);for(const [cls,id] of [['design-left','designLeft'],['design-right','designRight']]){const d=document.createElement('div');d.className=cls;d.textContent=designValue(id);bottom.appendChild(d)}
  h.append(top,rule,bottom);
  const add=(cls,str)=>{const el=document.createElement('span');el.className='header-tag '+cls;el.textContent=str;h.appendChild(el)};
  if(els.showCount.checked)add('left',count+'抽');
@@ -179,14 +211,14 @@ function createDesignedHeader(index,count){
  return h;
 }
 function setDesignPreset(type){
- const p=type==='grid'?{designTitle:'',designNotice:'請勿偷刮多刮 獎品皆現況出',designLeft:'賞項',designRight:'中獎號碼',designVersion:'A版',designHeight:'34'}:{designTitle:'夾一刮一 A,B版選一版刮',designNotice:'請勿偷刮多刮｜獎品皆現況出',designLeft:'賞項',designRight:'中獎號碼',designVersion:'A版',designHeight:'34'};
+ const p=type==='grid'?{designTitle:'',designNotice:'請勿偷刮多刮 獎品皆現況出',designLeft:'賞項',designRight:'中獎號碼',designHeight:'34'}:{designTitle:'夾一刮一 A,B版選一版刮',designNotice:'請勿偷刮多刮｜獎品皆現況出',designLeft:'賞項',designRight:'中獎號碼',designHeight:'34'};
  for(const [k,v]of Object.entries(p))$(k).value=v;saveDesign();generate();
 }
 for(const id of designFields)$(id).addEventListener('input',()=>{saveDesign();generate()});
 $('designLogoFile').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(!['image/png','image/jpeg','image/webp','image/gif'].includes(f.type)){alert('請上傳 PNG、JPG、WebP 或 GIF 圖片');return}replaceLogoBlob(f);generate();setStatus('正在保存 Logo…');putImg('designLogo',f).then(()=>setStatus('Logo 已保存在此瀏覽器。')).catch(()=>setStatus('Logo 儲存失敗，本次仍可使用。'))});
 $('designClearLogo').onclick=()=>{replaceLogoBlob(null);$('designLogoFile').value='';generate();deleteImg('designLogo').catch(()=>setStatus('Logo 已從畫面移除，但本機儲存資料清除失敗。'))};
 $('designPresetHS').onclick=()=>setDesignPreset('hs');$('designPresetGrid').onclick=()=>setDesignPreset('grid');
-$('designReset').onclick=()=>{for(const [k,v]of Object.entries({designTitle:'夾一刮一 A,B版選一版刮',designNotice:'請勿偷刮多刮｜獎品皆現況出',designLeft:'賞項',designRight:'中獎號碼',designVersion:'A版',designLogoWidth:'18',designTitleSize:'32',designHeight:'34'}))$(k).value=v;saveDesign();generate()};
+$('designReset').onclick=()=>{for(const [k,v]of Object.entries({designTitle:'夾一刮一 A,B版選一版刮',designNotice:'請勿偷刮多刮｜獎品皆現況出',designLeft:'賞項',designRight:'中獎號碼',designLogoWidth:'18',designTitleSize:'32',designNoticeSize:'18',designBottomSize:'26',designTagSize:'11',designHeight:'34',designLogoX:'0',designLogoY:'0',designTitleX:'0',designTitleY:'0',designNoticeX:'0',designNoticeY:'0',designLeftX:'0',designLeftY:'0',designRightX:'0',designRightY:'0',designCountX:'0',designCountY:'0',designCodeX:'0',designCodeY:'0'}))$(k).value=v;saveDesign();generate()};
 
 loadDesign();loadSettings();generate({reshuffle:false});restoreImages();
 </script></body></html>
