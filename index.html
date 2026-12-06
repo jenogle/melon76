@@ -65,6 +65,30 @@ html,body,button,input,select,textarea,label,span,div,p,h1,h2,h3,h4,h5,h6,small,
 .designed-header .design-rule.has-logo{margin-left:calc(var(--logo-w) + 2%)}
 .designed-header .design-bottom .design-spacer{width:var(--logo-w);flex:0 0 var(--logo-w)}
 
+
+/* 價格版線上設計表首：依照使用者提供的示意圖配置 */
+.designed-header{--design-main-size:36px;--design-rule-size:2px;--design-left-base:1%;--design-rule-left:1%;background:#fff;display:block!important;position:relative;overflow:hidden;line-height:1.1!important}
+.designed-header .design-top,.designed-header .design-bottom{display:contents!important}
+.designed-header .design-logo,.designed-header .design-center,.designed-header .design-notice,.designed-header .design-left,.designed-header .design-right,.designed-header .design-main,.designed-header .design-rule{position:absolute!important;margin:0;padding:0}
+.designed-header .design-logo{left:1%;top:7%;width:var(--logo-w);height:74%;display:flex!important;align-items:center;justify-content:center;overflow:hidden}
+.designed-header .design-logo img{width:100%;height:100%;object-fit:contain}
+.designed-header .design-notice{left:calc(var(--design-left-base) + 2%);top:4%;width:10%;text-align:left;justify-content:flex-start!important;align-items:flex-start!important;font-weight:900;font-size:var(--design-notice-size,18px)}
+.designed-header .design-center{left:calc(var(--design-left-base) + 10%);right:1%;top:2%;display:block!important;text-align:center;font-weight:900;font-size:var(--design-title-size);line-height:1.06;white-space:pre-wrap}
+.designed-header .design-rule{left:var(--design-rule-left);right:1%;top:calc(48% + var(--rule-y,0px));height:var(--design-rule-size,2px);background:#111}
+.designed-header .design-left{left:var(--design-left-base);top:54%;width:16%;text-align:left;font-weight:900;font-size:var(--design-bottom-size,20px);line-height:1.05}
+.designed-header .design-right{left:59%;right:3%;top:54%;text-align:center;font-weight:900;font-size:var(--design-bottom-size,20px);line-height:1.05}
+.designed-header .design-main{left:calc(var(--design-left-base) + 8%);right:2%;top:67%;text-align:center;font-weight:900;font-size:var(--design-main-size,36px);line-height:1.05;white-space:pre-wrap}
+.designed-header .header-tag{position:absolute!important;bottom:1%;font-size:var(--design-tag-size,11px);background:none!important;line-height:1.1}
+.designed-header .header-tag.left{left:2.3%}
+.designed-header .header-tag.right{right:1%}
+.designed-header .design-logo{transform:translate(var(--logo-x,0px),var(--logo-y,0px))}
+.designed-header .design-center{transform:translate(var(--title-x,0px),var(--title-y,0px))}
+.designed-header .design-notice{transform:translate(var(--notice-x,0px),var(--notice-y,0px))}
+.designed-header .design-left{transform:translate(var(--left-x,0px),var(--left-y,0px))}
+.designed-header .design-right{transform:translate(var(--right-x,0px),var(--right-y,0px))}
+.designed-header .design-main{transform:translate(var(--main-x,0px),var(--main-y,0px))}
+.designed-header .header-tag.left{transform:translate(var(--count-x,0px),var(--count-y,0px))}
+.designed-header .header-tag.right{transform:translate(var(--code-x,0px),var(--code-y,0px))}
 /* 線上編輯器：原表首參考圖僅用於對照，不參與列印 */
 .design-reference-box{padding:12px;border:1px solid #d7dfeb;border-radius:10px;background:#f7f9fc;margin:8px 0 15px}
 .design-reference-box .field{margin:0 0 8px}
@@ -109,21 +133,21 @@ html,body,button,input,select,option,textarea,label,span,div,p,h1,h2,h3,h4,h5,h6
   <div class="helper">原始表首是整張圖片，無法直接刪改圖片內的文字。下方可編輯欄位會依參考版型建立，參考圖片不會印在新設計上。</div>
   <button class="secondary" type="button" id="designApplyReference">以此原版型建立編輯起點</button>
  </div>
- <div class="helper" style="margin:8px 0">文字大小與位置皆依輸入值套用在預覽和列印；若文字太大或位置移出表首，請調整尺寸、位移或表首高度。</div>
+ <div class="helper" style="margin:8px 0">價格版範例會依你提供的圖作為預設邏輯。賞項／中獎號碼、下方主文字與分隔線都可獨立調整，預覽與列印一致。</div>
  <label class="field">左側圖片／Logo
    <div class="file-row"><label class="file-btn" for="designLogoFile">上傳圖片</label><input id="designLogoFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><span id="designLogoStatus" class="file-status">未設定（顯示預設圖）</span></div>
  </label>
  <button type="button" class="secondary" id="designClearLogo">移除左側圖片</button>
- <label class="field">上方主標題<input id="designTitle" type="text" value="失控事務所"></label>
- <label class="field">上方提醒文字<input id="designNotice" type="text" value="請勿偷刮多刮｜獎品皆現況出"></label>
- <div class="cols"><label class="field">下方左側文字<input id="designLeft" type="text" value="賞項"></label><label class="field">下方右側文字<input id="designRight" type="text" value="中獎號碼"></label></div>
+ <label class="field">上方主標題<input id="designTitle" type="text" value="一抽150元　三抽400元"></label>
+ <label class="field">左上小字<input id="designNotice" type="text" value="價格"></label>
+ <div class="cols"><label class="field">下方左側文字<input id="designLeft" type="text" value="賞項"></label><label class="field">下方右側文字<input id="designRight" type="text" value="中獎號碼"></label></div><label class="field">下方主文字<input id="designMain" type="text" value="UX-00 榮耀藍武神"></label>
  
  <div class="cols"><label class="field">Logo 寬度（%）<input id="designLogoWidth" type="number" min="0" max="45" value="18"></label><label class="field">主標題大小（px）<input id="designTitleSize" type="number" min="12" max="90" value="32"></label></div>
- <div class="cols"><label class="field">提醒文字大小（px）<input id="designNoticeSize" type="number" min="8" max="72" value="18"></label><label class="field">賞項／號碼標題大小（px）<input id="designBottomSize" type="number" min="8" max="72" value="26"></label></div>
-<label class="field">抽數／流水號大小（px）<input id="designTagSize" type="number" min="8" max="72" value="11"></label>
-<label class="field">表首高度（毫米）<input id="designHeight" type="number" min="15" max="70" value="34"></label><h3 class="design-position-title">文字與圖片位置</h3><p class="helper">X：正數往右、負數往左；Y：正數往下、負數往上。單位 px，預覽與列印一致。</p><div class="cols"><label class="field">Logo X 位移（px）<input id="designLogoX" type="number" min="-250" max="250" value="0"></label><label class="field">Logo Y 位移（px）<input id="designLogoY" type="number" min="-250" max="250" value="0"></label></div><div class="cols"><label class="field">主標題 X 位移（px）<input id="designTitleX" type="number" min="-250" max="250" value="0"></label><label class="field">主標題 Y 位移（px）<input id="designTitleY" type="number" min="-250" max="250" value="0"></label></div><div class="cols"><label class="field">提醒文字 X 位移（px）<input id="designNoticeX" type="number" min="-250" max="250" value="0"></label><label class="field">提醒文字 Y 位移（px）<input id="designNoticeY" type="number" min="-250" max="250" value="0"></label></div><div class="cols"><label class="field">賞項 X 位移（px）<input id="designLeftX" type="number" min="-250" max="250" value="0"></label><label class="field">賞項 Y 位移（px）<input id="designLeftY" type="number" min="-250" max="250" value="0"></label></div><div class="cols"><label class="field">中獎號碼 X 位移（px）<input id="designRightX" type="number" min="-250" max="250" value="0"></label><label class="field">中獎號碼 Y 位移（px）<input id="designRightY" type="number" min="-250" max="250" value="0"></label></div><div class="cols"><label class="field">抽數 X 位移（px）<input id="designCountX" type="number" min="-250" max="250" value="0"></label><label class="field">抽數 Y 位移（px）<input id="designCountY" type="number" min="-250" max="250" value="0"></label></div><div class="cols"><label class="field">流水編碼 X 位移（px）<input id="designCodeX" type="number" min="-250" max="250" value="0"></label><label class="field">流水編碼 Y 位移（px）<input id="designCodeY" type="number" min="-250" max="250" value="0"></label></div>
- <div class="buttons"><button type="button" class="secondary" id="designPresetHS">套用鴻少文字</button><button type="button" class="secondary" id="designPresetGrid">套用格子文字</button><button type="button" class="secondary" id="designReset">重設編輯</button></div>
- <p class="helper">文字設定保留於本瀏覽器；上傳的 Logo 可在同一瀏覽器保存。右下角抽數和流水編碼由原有開關控制。</p>
+ <div class="cols"><label class="field">左上小字大小（px）<input id="designNoticeSize" type="number" min="8" max="72" value="18"></label><label class="field">賞項／號碼標題大小（px）<input id="designBottomSize" type="number" min="8" max="72" value="20"></label></div>
+<div class="cols"><label class="field">下方主文字大小（px）<input id="designMainSize" type="number" min="10" max="96" value="36"></label><label class="field">抽數／流水號大小（px）<input id="designTagSize" type="number" min="8" max="72" value="11"></label></div><div class="cols"><label class="field">分隔線高度位置（px）<input id="designRuleY" type="number" min="-120" max="120" value="0"></label><label class="field">分隔線粗細（px）<input id="designRuleSize" type="number" min="1" max="8" value="2"></label></div>
+<label class="field">表首高度（毫米）<input id="designHeight" type="number" min="15" max="70" value="34"></label><h3 class="design-position-title">文字與圖片位置</h3><p class="helper">X：正數往右、負數往左；Y：正數往下、負數往上。單位 px，預覽與列印一致。</p><div class="cols"><label class="field">Logo X 位移（px）<input id="designLogoX" type="number" min="-250" max="250" value="0"></label><label class="field">Logo Y 位移（px）<input id="designLogoY" type="number" min="-250" max="250" value="0"></label></div><div class="cols"><label class="field">主標題 X 位移（px）<input id="designTitleX" type="number" min="-250" max="250" value="0"></label><label class="field">主標題 Y 位移（px）<input id="designTitleY" type="number" min="-250" max="250" value="0"></label></div><div class="cols"><label class="field">提醒文字 X 位移（px）<input id="designNoticeX" type="number" min="-250" max="250" value="0"></label><label class="field">提醒文字 Y 位移（px）<input id="designNoticeY" type="number" min="-250" max="250" value="0"></label></div><div class="cols"><label class="field">賞項 X 位移（px）<input id="designLeftX" type="number" min="-250" max="250" value="0"></label><label class="field">賞項 Y 位移（px）<input id="designLeftY" type="number" min="-250" max="250" value="0"></label></div><div class="cols"><label class="field">中獎號碼 X 位移（px）<input id="designRightX" type="number" min="-250" max="250" value="0"></label><label class="field">中獎號碼 Y 位移（px）<input id="designRightY" type="number" min="-250" max="250" value="0"></label></div><div class="cols"><label class="field">下方主文字 X 位移（px）<input id="designMainX" type="number" min="-250" max="250" value="0"></label><label class="field">下方主文字 Y 位移（px）<input id="designMainY" type="number" min="-250" max="250" value="0"></label></div><div class="cols"><label class="field">抽數 X 位移（px）<input id="designCountX" type="number" min="-250" max="250" value="0"></label><label class="field">抽數 Y 位移（px）<input id="designCountY" type="number" min="-250" max="250" value="0"></label></div><div class="cols"><label class="field">流水編碼 X 位移（px）<input id="designCodeX" type="number" min="-250" max="250" value="0"></label><label class="field">流水編碼 Y 位移（px）<input id="designCodeY" type="number" min="-250" max="250" value="0"></label></div>
+ <div class="buttons"><button type="button" class="secondary" id="designPresetPrice">套用價格版範例</button><button type="button" class="secondary" id="designPresetHS">套用鴻少文字</button><button type="button" class="secondary" id="designPresetGrid">套用格子文字</button><button type="button" class="secondary" id="designReset">重設編輯</button></div>
+ <p class="helper">目前線上設計預設採用價格版版型。若文字大小、位置或分隔線不合適，可直接調整欄位，右側預覽會同步更新。</p>
 </div>
 <div id="customOptions" class="custom-options" hidden><label class="field">上傳表首圖片（PNG／JPG／WebP）<div class="file-row"><label for="headerFile" class="file-btn">選擇圖片</label><input id="headerFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><span id="fileStatus" class="file-status">尚未上傳</span></div></label><button class="secondary" id="clearCustom" type="button">移除已上傳圖片</button><div class="helper">上傳後自動儲存在目前瀏覽器，下次開啟同一網址會嘗試自動載入；清除網站資料或使用無痕模式可能遺失。</div></div>
 <div class="toggles" style="margin-top:12px"><label><input type="checkbox" id="showCount" checked> 顯示刮數</label><label><input type="checkbox" id="showCode" checked> 顯示流水編碼</label></div>
@@ -180,9 +204,9 @@ els.headerFile.addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)r
 for(const [key,el]of Object.entries(els)){if(key==='headerFile')continue;const ev=el.type==='checkbox'||el.tagName==='SELECT'?'change':'input';el.addEventListener(ev,()=>{if(key==='serial')storage.set(serialKey(),els.serial.value);generate()})}
 
 /* 設計器：可編輯文字由 textContent 輸出，Logo 以物件 URL 預覽 */
-const designFields=['designTitle','designNotice','designLeft','designRight','designLogoWidth','designTitleSize','designNoticeSize','designBottomSize','designTagSize','designHeight','designLogoX','designLogoY','designTitleX','designTitleY','designNoticeX','designNoticeY','designLeftX','designLeftY','designRightX','designRightY','designCountX','designCountY','designCodeX','designCodeY'];
+const designFields=['designTitle','designNotice','designLeft','designRight','designMain','designLogoWidth','designTitleSize','designNoticeSize','designBottomSize','designMainSize','designTagSize','designRuleY','designRuleSize','designHeight','designLogoX','designLogoY','designTitleX','designTitleY','designNoticeX','designNoticeY','designLeftX','designLeftY','designRightX','designRightY','designMainX','designMainY','designCountX','designCountY','designCodeX','designCodeY'];
 let designLogoUrl=null;
-const designStorageKey='kuji_design_editor_v1';
+const designStorageKey='kuji_design_editor_v2';
 const designReferenceKey='kuji_design_reference_v1';
 const designReferenceImages={original:'HEADER_FREE_ORDER_ON',hongA:'HEADER_HONG_SHAO_A',hongB:'HEADER_HONG_SHAO_B',hongGridA:'HEADER_HONG_SHAO_GRID_A',hongGridB:'HEADER_HONG_SHAO_GRID_B'};
 function updateDesignReference(){const key=$('designReference').value;const imgKey=designReferenceImages[key]||designReferenceImages.original;$('designReferenceImage').src=HEADERS[imgKey];storage.set(designReferenceKey,key);}
@@ -207,49 +231,46 @@ function saveDesign(){const d={};for(const id of designFields)d[id]=$(id).value;
 function designValue(id){return ($(id).value||'').slice(0,200)}
 function createDesignedHeader(index,count){
  const h=document.createElement('div');h.className='header-wrap designed-header';
- const ht=clamp($('designHeight').value,15,70,34),lw=clamp($('designLogoWidth').value,0,45,18),fs=clamp($('designTitleSize').value,12,90,32);
- h.style.setProperty('--design-h',ht+'mm');h.style.setProperty('--logo-w',lw+'%');h.style.setProperty('--design-title-size',fs+'px');
+ const ht=clamp($('designHeight').value,15,70,34),lw=clamp($('designLogoWidth').value,0,45,18),fs=clamp($('designTitleSize').value,12,90,46);
+ const leftBase=designLogoUrl?(lw+2)+'%':'1%';
+ const ruleLeft=designLogoUrl?(lw+2)+'%':'1%';
+ h.style.setProperty('--design-h',ht+'mm');
+ h.style.setProperty('--logo-w',lw+'%');
+ h.style.setProperty('--design-left-base',leftBase);
+ h.style.setProperty('--design-rule-left',ruleLeft);
+ h.style.setProperty('--design-title-size',fs+'px');
  h.style.setProperty('--design-notice-size',clamp($('designNoticeSize').value,8,72,18)+'px');
- h.style.setProperty('--design-bottom-size',clamp($('designBottomSize').value,8,72,26)+'px');
- 
+ h.style.setProperty('--design-bottom-size',clamp($('designBottomSize').value,8,72,20)+'px');
+ h.style.setProperty('--design-main-size',clamp($('designMainSize').value,10,96,36)+'px');
  h.style.setProperty('--design-tag-size',clamp($('designTagSize').value,8,72,11)+'px');
- h.style.setProperty('--logo-x',clamp($('designLogoX').value,-250,250,0)+'px');
- h.style.setProperty('--logo-y',clamp($('designLogoY').value,-250,250,0)+'px');
- h.style.setProperty('--title-x',clamp($('designTitleX').value,-250,250,0)+'px');
- h.style.setProperty('--title-y',clamp($('designTitleY').value,-250,250,0)+'px');
- h.style.setProperty('--notice-x',clamp($('designNoticeX').value,-250,250,0)+'px');
- h.style.setProperty('--notice-y',clamp($('designNoticeY').value,-250,250,0)+'px');
- h.style.setProperty('--left-x',clamp($('designLeftX').value,-250,250,0)+'px');
- h.style.setProperty('--left-y',clamp($('designLeftY').value,-250,250,0)+'px');
- h.style.setProperty('--right-x',clamp($('designRightX').value,-250,250,0)+'px');
- h.style.setProperty('--right-y',clamp($('designRightY').value,-250,250,0)+'px');
- h.style.setProperty('--count-x',clamp($('designCountX').value,-250,250,0)+'px');
- h.style.setProperty('--count-y',clamp($('designCountY').value,-250,250,0)+'px');
- h.style.setProperty('--code-x',clamp($('designCodeX').value,-250,250,0)+'px');
- h.style.setProperty('--code-y',clamp($('designCodeY').value,-250,250,0)+'px');
+ h.style.setProperty('--design-rule-size',clamp($('designRuleSize').value,1,8,2)+'px');
+ h.style.setProperty('--rule-y',clamp($('designRuleY').value,-120,120,0)+'px');
+ for(const [css,id] of [['logo-x','designLogoX'],['logo-y','designLogoY'],['title-x','designTitleX'],['title-y','designTitleY'],['notice-x','designNoticeX'],['notice-y','designNoticeY'],['left-x','designLeftX'],['left-y','designLeftY'],['right-x','designRightX'],['right-y','designRightY'],['main-x','designMainX'],['main-y','designMainY'],['count-x','designCountX'],['count-y','designCountY'],['code-x','designCodeX'],['code-y','designCodeY']]) h.style.setProperty('--'+css,clamp($(id).value,-250,250,0)+'px');
  const top=document.createElement('div');top.className='design-top';
  const logo=document.createElement('div');logo.className='design-logo';if(designLogoUrl){const img=document.createElement('img');img.src=designLogoUrl;img.alt='左側Logo';logo.appendChild(img)}
  const center=document.createElement('div');center.className='design-center';center.textContent=designValue('designTitle');
  const notice=document.createElement('div');notice.className='design-notice';notice.textContent=designValue('designNotice');
  top.append(logo,center,notice);
- const rule=document.createElement('div');rule.className='design-rule'+(designLogoUrl?' has-logo':'');
+ const rule=document.createElement('div');rule.className='design-rule';
  const bottom=document.createElement('div');bottom.className='design-bottom';
- const spacer=document.createElement('div');spacer.className='design-spacer';bottom.appendChild(spacer);for(const [cls,id] of [['design-left','designLeft'],['design-right','designRight']]){const d=document.createElement('div');d.className=cls;d.textContent=designValue(id);bottom.appendChild(d)}
- h.append(top,rule,bottom);
+ for(const [cls,id] of [['design-left','designLeft'],['design-right','designRight']]){const d=document.createElement('div');d.className=cls;d.textContent=designValue(id);bottom.appendChild(d)}
+ const main=document.createElement('div');main.className='design-main';main.textContent=designValue('designMain');
+ h.append(top,rule,bottom,main);
  const add=(cls,str)=>{const el=document.createElement('span');el.className='header-tag '+cls;el.textContent=str;h.appendChild(el)};
  if(els.showCount.checked)add('left',count+'抽');
  if(els.showCode.checked)add('right',dateCode()+String(clamp(els.serial.value,1,999999,1)+index).padStart(3,'0'));
  return h;
 }
 function setDesignPreset(type){
- const p=type==='grid'?{designTitle:'',designNotice:'請勿偷刮多刮 獎品皆現況出',designLeft:'賞項',designRight:'中獎號碼',designHeight:'34'}:{designTitle:'夾一刮一 A,B版選一版刮',designNotice:'請勿偷刮多刮｜獎品皆現況出',designLeft:'賞項',designRight:'中獎號碼',designHeight:'34'};
- for(const [k,v]of Object.entries(p))$(k).value=v;saveDesign();generate();
+ const base={designNotice:'價格',designTitle:'一抽150元　三抽400元',designLeft:'賞項',designRight:'中獎號碼',designMain:'UX-00 榮耀藍武神',designLogoWidth:'18',designTitleSize:'46',designNoticeSize:'18',designBottomSize:'20',designMainSize:'36',designTagSize:'11',designRuleY:'0',designRuleSize:'2',designHeight:'34',designLogoX:'0',designLogoY:'0',designTitleX:'0',designTitleY:'0',designNoticeX:'0',designNoticeY:'0',designLeftX:'0',designLeftY:'0',designRightX:'0',designRightY:'0',designMainX:'0',designMainY:'0',designCountX:'0',designCountY:'0',designCodeX:'0',designCodeY:'0'};
+ const p=type==='grid'?{...base,designTitle:'',designMain:'請自行輸入賞項內容'}:type==='hs'?{...base,designTitle:'夾一刮一 A,B版選一版刮',designMain:'請自行輸入賞項內容'}:base;
+ for(const [k,v]of Object.entries(p))if($(k))$(k).value=v;saveDesign();generate();
 }
 for(const id of designFields)$(id).addEventListener('input',()=>{saveDesign();generate()});
 $('designLogoFile').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(!['image/png','image/jpeg','image/webp','image/gif'].includes(f.type)){alert('請上傳 PNG、JPG、WebP 或 GIF 圖片');return}replaceLogoBlob(f);generate();setStatus('正在保存 Logo…');putImg('designLogo',f).then(()=>setStatus('Logo 已保存在此瀏覽器。')).catch(()=>setStatus('Logo 儲存失敗，本次仍可使用。'))});
 $('designClearLogo').onclick=()=>{replaceLogoBlob(null);$('designLogoFile').value='';generate();deleteImg('designLogo').catch(()=>setStatus('Logo 已從畫面移除，但本機儲存資料清除失敗。'))};
-$('designPresetHS').onclick=()=>setDesignPreset('hs');$('designPresetGrid').onclick=()=>setDesignPreset('grid');
-$('designReset').onclick=()=>{for(const [k,v]of Object.entries({designTitle:'失控事務所',designNotice:'請勿偷刮多刮｜獎品皆現況出',designLeft:'賞項',designRight:'中獎號碼',designLogoWidth:'18',designTitleSize:'32',designNoticeSize:'18',designBottomSize:'26',designTagSize:'11',designHeight:'34',designLogoX:'0',designLogoY:'0',designTitleX:'0',designTitleY:'0',designNoticeX:'0',designNoticeY:'0',designLeftX:'0',designLeftY:'0',designRightX:'0',designRightY:'0',designCountX:'0',designCountY:'0',designCodeX:'0',designCodeY:'0'}))$(k).value=v;saveDesign();generate()};
+$('designPresetPrice').onclick=()=>setDesignPreset('price');$('designPresetHS').onclick=()=>setDesignPreset('hs');$('designPresetGrid').onclick=()=>setDesignPreset('grid');
+$('designReset').onclick=()=>{for(const [k,v]of Object.entries({designTitle:'一抽150元　三抽400元',designNotice:'價格',designLeft:'賞項',designRight:'中獎號碼',designMain:'UX-00 榮耀藍武神',designLogoWidth:'18',designTitleSize:'46',designNoticeSize:'18',designBottomSize:'20',designMainSize:'36',designTagSize:'11',designRuleY:'0',designRuleSize:'2',designHeight:'34',designLogoX:'0',designLogoY:'0',designTitleX:'0',designTitleY:'0',designNoticeX:'0',designNoticeY:'0',designLeftX:'0',designLeftY:'0',designRightX:'0',designRightY:'0',designMainX:'0',designMainY:'0',designCountX:'0',designCountY:'0',designCodeX:'0',designCodeY:'0'})) if($(k)) $(k).value=v;saveDesign();generate()};
 
 $('designReference').addEventListener('change',updateDesignReference);
 $('designApplyReference').addEventListener('click',applyDesignReference);
