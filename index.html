@@ -32,6 +32,25 @@ html,body,button,input,select,textarea,label,span,div,p,h1,h2,h3,h4,h5,h6,small,
  .sheet.portrait,.sheet.landscape{padding:12.7mm!important}
  .sheet.dual .panel{padding:12.7mm!important}
 }
+
+/* 統一刮區數字字型：與表首圖片及上層 CSS 分離 */
+.sheet .grid .cell{font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif!important;font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:0}
+/* 在網頁內可編輯的矢量文字表首 */
+.designed-header{--logo-w:18%;--design-title-size:32px;--design-h:34mm;height:var(--design-h);background:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden;line-height:1.15!important;border:0;color:#080808}
+.designed-header .design-top{display:flex;align-items:stretch;min-height:0;flex:0 0 54%;gap:1%;padding:0 1%}
+.designed-header .design-logo{width:var(--logo-w);max-width:45%;display:flex;align-items:center;justify-content:center;flex:0 0 var(--logo-w);overflow:hidden}
+.designed-header .design-logo img{width:100%;height:100%;object-fit:contain}
+.designed-header .design-center{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--design-title-size);font-weight:900;line-height:1.1;overflow:hidden;overflow-wrap:anywhere}
+.designed-header .design-notice{flex:0 0 24%;font-size:clamp(10px,1.2vw,18px);display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;overflow-wrap:anywhere}
+.designed-header .design-rule{height:2px;background:#111;flex:0 0 2px}
+.designed-header .design-bottom{display:flex;min-height:0;flex:1;align-items:center;gap:1%;padding:0 1%;font-weight:900;font-size:clamp(12px,2vw,26px)}
+.designed-header .design-version{width:var(--logo-w);flex:0 0 var(--logo-w);font-size:clamp(9px,1.2vw,17px);align-self:center;text-align:right;padding-right:4px}
+.designed-header .design-left{flex:1;text-align:left;overflow-wrap:anywhere}
+.designed-header .design-right{flex:1;text-align:center;overflow-wrap:anywhere}
+.designed-header .header-tag{font-size:11px;bottom:0;background:rgba(255,255,255,.82)}
+.designed-header .header-tag.left{left:calc(var(--logo-w) + 1%)}
+.designed-header .header-tag.right{right:1%}
+@media print{.designed-header .design-notice{font-size:13px}.designed-header .design-bottom{font-size:20px}.designed-header .design-version{font-size:13px}}
 </style><style id="pagePrintStyle"></style></head><body>
 <header class="top"><div class="top-title"><h1>失控刮紙 <span style="color:#facc15">整合產生器</span></h1><small>三種版型 · 自訂表首 · 自動流水編號</small></div></header>
 <div class="workspace"><aside class="settings"><h2>01　紙張與號碼</h2>
@@ -39,9 +58,25 @@ html,body,button,input,select,textarea,label,span,div,p,h1,h2,h3,h4,h5,h6,small,
 <div class="cols"><label class="field">刮數（1–999）<input id="count" type="number" min="1" max="999" value="40"></label><label class="field">A4 列印張數<input id="pages" type="number" min="1" max="100" value="1"></label></div>
 <label class="field">排列模式<select id="mode"><option value="auto">自動排列</option><option value="manual">手動設定欄數</option></select></label>
 <label class="field" id="columnsField">手動欄數<input id="columns" type="number" min="1" max="40" value="8" disabled></label>
-<h2>02　表首圖片</h2><label class="field">表首來源<select id="headerType"><option value="original">失控表首</option><option value="hongA">鴻少表首A版</option><option value="hongB">鴻少表首B版</option><option value="hongGridA">鴻少格子A版</option><option value="hongGridB">鴻少格子B版</option><option value="custom">自訂圖片表首</option><option value="none">不顯示表首</option></select></label>
+<h2>02　表首圖片</h2><label class="field">表首來源<select id="headerType"><option value="original">失控表首</option><option value="hongA">鴻少表首A版</option><option value="hongB">鴻少表首B版</option><option value="hongGridA">鴻少格子A版</option><option value="hongGridB">鴻少格子B版</option><option value="design">線上設計表首</option><option value="custom">自訂整張表首圖片</option><option value="none">不顯示表首</option></select></label>
 <div id="originalOptions"><div class="toggles"><label><input id="freeOrder" type="checkbox" checked> 顯示免單</label><label><input id="smallPrize" type="checkbox" checked> 顯示小賞折抵</label></div><div class="helper" style="margin-top:7px">失控表首：關閉「小賞折抵」時使用第三張圖片；開啟時顯示原有表首，並依免單開關切換。</div></div>
-<div id="customOptions" class="custom-options" hidden><label class="field">上傳表首圖片（PNG／JPG／WebP）<div class="file-row"><label for="headerFile" class="file-btn">選擇圖片</label><input id="headerFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><span id="fileStatus" class="file-status">尚未上傳</span></div></label><button class="secondary" id="clearCustom" type="button">移除已上傳圖片</button><div class="helper">上傳後立即套用。本次開啟期間有效；重新開啟網頁請再上傳一次。</div></div>
+
+<div id="designOptions" hidden>
+ <div class="helper" style="margin:8px 0">可修改文字、替換左側圖片，並在右側即時查看列印效果。</div>
+ <label class="field">左側圖片／Logo
+   <div class="file-row"><label class="file-btn" for="designLogoFile">上傳圖片</label><input id="designLogoFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><span id="designLogoStatus" class="file-status">未設定（顯示預設圖）</span></div>
+ </label>
+ <button type="button" class="secondary" id="designClearLogo">移除左側圖片</button>
+ <label class="field">上方主標題<input id="designTitle" type="text" value="夾一刮一 A,B版選一版刮"></label>
+ <label class="field">上方提醒文字<input id="designNotice" type="text" value="請勿偷刮多刮｜獎品皆現況出"></label>
+ <div class="cols"><label class="field">下方左側文字<input id="designLeft" type="text" value="賞項"></label><label class="field">下方右側文字<input id="designRight" type="text" value="中獎號碼"></label></div>
+ <label class="field">左下角版本字樣<input id="designVersion" type="text" value="A版"></label>
+ <div class="cols"><label class="field">Logo 寬度（%）<input id="designLogoWidth" type="number" min="0" max="45" value="18"></label><label class="field">主標題大小（px）<input id="designTitleSize" type="number" min="12" max="90" value="32"></label></div>
+ <label class="field">表首高度（毫米）<input id="designHeight" type="number" min="15" max="70" value="34"></label>
+ <div class="buttons"><button type="button" class="secondary" id="designPresetHS">套用鴻少文字</button><button type="button" class="secondary" id="designPresetGrid">套用格子文字</button><button type="button" class="secondary" id="designReset">重設編輯</button></div>
+ <p class="helper">文字設定保留於本瀏覽器；上傳的 Logo 僅在本次開啟期間保留。右下角抽數和流水編碼由原有開關控制。</p>
+</div>
+<div id="customOptions" class="custom-options" hidden><label class="field">上傳表首圖片（PNG／JPG／WebP）<div class="file-row"><label for="headerFile" class="file-btn">選擇圖片</label><input id="headerFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><span id="fileStatus" class="file-status">尚未上傳</span></div></label><button class="secondary" id="clearCustom" type="button">移除已上傳圖片</button><div class="helper">上傳後自動儲存在目前瀏覽器，下次開啟同一網址會嘗試自動載入；清除網站資料或使用無痕模式可能遺失。</div></div>
 <div class="toggles" style="margin-top:12px"><label><input type="checkbox" id="showCount" checked> 顯示刮數</label><label><input type="checkbox" id="showCode" checked> 顯示流水編碼</label></div>
 <h2>03　流水號與列印</h2><label class="field">起始流水號<input id="serial" type="number" min="1" max="999999" value="1"></label><div class="helper">民國年月日＋至少三位流水號。A5 雙拼每張 A4 使用兩組流水號。</div><p class="status" id="status"></p><div class="buttons"><button id="shuffle" class="primary">重新跳號</button><button id="print" class="dark">列印並遞增編碼</button><button id="reset" class="danger">重設今日流水號</button><button id="refresh" class="secondary">重新產生</button></div><p class="note">建議列印時選「實際大小／100%」、「邊界：無」，並開啟「背景圖形」。更換紙張版型時會自動更新列印方向。流水號只儲存在此瀏覽器，其他裝置不會同步。</p></aside>
 <main class="preview-wrap"><div class="preview-heading"><h2>列印預覽</h2><span class="status" id="summary"></span></div><div id="sheets" class="page-holder"></div></main></div>
@@ -55,26 +90,80 @@ const serialKey=()=>`kuji_img_header_v3_next_serial_${dateCode()}`;
 const settingsKey='kuji_unified_settings_v3_all_on';
 const clamp=(x,min,max,fallback)=>Math.max(min,Math.min(max,Number(x)||fallback));
 function saveSettings(){const settings={};for(const [k,el]of Object.entries(els)){if(k==='headerFile'||k==='serial')continue;settings[k]=el.type==='checkbox'?el.checked:el.value}storage.set(settingsKey,JSON.stringify(settings));}
-function loadSettings(){try{const current=storage.get(settingsKey);const s=JSON.parse(current||storage.get('kuji_unified_settings_v2')||'{}');for(const [k,v]of Object.entries(s)){const el=els[k];if(!el||k==='headerFile'||(!current&&(k==='freeOrder'||k==='smallPrize')))continue;if(el.type==='checkbox')el.checked=!!v;else el.value=v;}}catch{}els.serial.value=storage.get(serialKey())||'1';if(!['original','hongA','hongB','hongGridA','hongGridB','custom','none'].includes(els.headerType.value))els.headerType.value='original';if(els.headerType.value==='custom')els.headerType.value='original';}
+function loadSettings(){try{const current=storage.get(settingsKey);const s=JSON.parse(current||storage.get('kuji_unified_settings_v2')||'{}');for(const [k,v]of Object.entries(s)){const el=els[k];if(!el||k==='headerFile'||(!current&&(k==='freeOrder'||k==='smallPrize')))continue;if(el.type==='checkbox')el.checked=!!v;else el.value=v;}}catch{}els.serial.value=storage.get(serialKey())||'1';if(!['original','hongA','hongB','hongGridA','hongGridB','design','custom','none'].includes(els.headerType.value))els.headerType.value='original';}
 function headerSrc(){if(els.headerType.value==='none')return null;if(els.headerType.value==='custom')return customUrl;if(els.headerType.value==='hongA')return HEADERS.HEADER_HONG_SHAO_A;if(els.headerType.value==='hongB')return HEADERS.HEADER_HONG_SHAO_B;if(els.headerType.value==='hongGridA')return HEADERS.HEADER_HONG_SHAO_GRID_A;if(els.headerType.value==='hongGridB')return HEADERS.HEADER_HONG_SHAO_GRID_B;const a=els.freeOrder.checked,b=els.smallPrize.checked;if(!b)return HEADERS.HEADER_SMALL_PRIZE_DISCOUNT;return a?HEADERS.HEADER_FREE_ORDER_ON:HEADERS.HEADER_SMALL_PRIZE_ONLY;}
-function ui(){const manual=els.mode.value==='manual';els.columns.disabled=!manual;$('columnsField').hidden=!manual;$('originalOptions').hidden=els.headerType.value!=='original';$('customOptions').hidden=els.headerType.value!=='custom';const landscape=els.format.value==='landscape';$('pagePrintStyle').textContent=`@media print{@page{size:A4 ${landscape?'landscape':'portrait'};margin:0}html,body{width:${landscape?'297mm':'210mm'}}}`;}
+function ui(){const manual=els.mode.value==='manual';els.columns.disabled=!manual;$('columnsField').hidden=!manual;$('originalOptions').hidden=els.headerType.value!=='original';$('customOptions').hidden=els.headerType.value!=='custom';$('designOptions').hidden=els.headerType.value!=='design';const landscape=els.format.value==='landscape';$('pagePrintStyle').textContent=`@media print{@page{size:A4 ${landscape?'landscape':'portrait'};margin:0}html,body{width:${landscape?'297mm':'210mm'}}}`;}
 function rand(n){if(globalThis.crypto?.getRandomValues){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}return Math.floor(Math.random()*n)}
 function shuffled(n){const a=Array.from({length:n},(_,i)=>i+1);for(let i=n-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 const params={portrait:{width:190,height:230,fwidth:155,fheight:210,base:8,target:190/232,rows:12,max:27,min:8},landscape:{width:272,height:138,fwidth:190,fheight:122,base:5,target:272/138,rows:8,max:27,min:8},dual:{width:192,height:99,fwidth:134,fheight:86,base:5,target:192/97,rows:8,max:20,min:7}};
 function getLayout(count,p){if(els.mode.value==='manual'){const columns=clamp(els.columns.value,1,40,8);return {columns,rows:Math.ceil(count/columns)}}if(count<=40)return{columns:Math.ceil(count/p.base),rows:p.base};let best=null;for(let columns=1;columns<=Math.min(count,40);columns++){const rows=Math.ceil(count/columns),score=(columns*rows-count)*1000+Math.abs(columns/rows-p.target)*100+Math.abs(rows-p.rows)*3;if(!best||score<best.score)best={columns,rows,score}}return best}
+const currentDraws=new Map();
+function currentNumbers(index,count){const key=String(index)+":"+String(count);if(!currentDraws.has(key))currentDraws.set(key,shuffled(count));return currentDraws.get(key)}
 function panel(index,kind){const count=clamp(els.count.value,1,999,40),p=params[kind],{columns,rows}=getLayout(count,p);const noHeader=els.headerType.value==='none';
 const usableWidth=kind==='landscape'?297-25.4:210-25.4;
 const usableHeight=(kind==='landscape'?210:kind==='dual'?148.5:297)-25.4;
 const fallbackFont=Math.max(p.min,Math.min(p.max,Math.floor(Math.min(p.fwidth/columns,p.fheight/rows))));
 const expandedFont=Math.max(14,Math.min(68,Math.floor(Math.min(usableWidth*3.7795/columns,usableHeight*3.7795/rows)*0.52)));
-const font=noHeader?expandedFont:fallbackFont;const grid=document.createElement('div');grid.className='grid';grid.style.gridTemplateColumns=`repeat(${columns},1fr)`;grid.style.gridTemplateRows=`repeat(${rows},1fr)`;grid.style.setProperty('--number-size',font+'px');const frag=document.createDocumentFragment();const nums=shuffled(count),total=columns*rows,pad=Math.max(2,String(count).length);for(let j=0;j<total;j++){const cell=document.createElement('div');cell.className='cell'+(j>=count?' empty':'');cell.textContent=j<count?String(nums[j]).padStart(pad,'0'):'';frag.appendChild(cell)}grid.appendChild(frag);const wrap=document.createElement('div');wrap.className='grid-wrap';wrap.appendChild(grid);const container=document.createElement('div');container.className=(kind==='dual'?'panel':'content')+(els.headerType.value==='none'?' no-header':'');const src=headerSrc();if(src){const h=document.createElement('div');h.className='header-wrap';if(src){const img=document.createElement('img');img.className='header-image';img.src=src;img.alt='刮紙表首';h.appendChild(img);if(els.headerType.value==='original'&&!els.smallPrize.checked&&!els.freeOrder.checked){const mask=document.createElement('div');mask.className='free-order-mask';mask.setAttribute('aria-hidden','true');h.appendChild(mask)}}else{h.style.height='0'}const add=(cls,str)=>{const tag=document.createElement('span');tag.className='header-tag '+cls;tag.textContent=str;h.appendChild(tag)};if(src&&els.showCount.checked)add('left',`${count}抽`);if(src&&els.showCode.checked)add('right',`${dateCode()}${String(clamp(els.serial.value,1,999999,1)+index).padStart(3,'0')}`);container.appendChild(h)}container.appendChild(wrap);return container}
-function generate({reshuffle=true}={}){ui();saveSettings();const count=clamp(els.count.value,1,999,40),pages=clamp(els.pages.value,1,100,1),kind=els.format.value;const container=$('sheets');container.replaceChildren();const batch=document.createDocumentFragment();for(let i=0;i<pages;i++){const sheet=document.createElement('section');sheet.className='sheet '+kind;if(kind==='dual'){sheet.appendChild(panel(i*2,kind));sheet.appendChild(panel(i*2+1,kind))}else sheet.appendChild(panel(i,kind));batch.appendChild(sheet)}container.appendChild(batch);const units=pages*(kind==='dual'?2:1);$('summary').textContent=`${pages} 張 A4 ｜ ${units} 份刮紙 ｜每份 ${count} 抽`;document.title=`(${count})刮-${dateCode()}-${kind==='dual'?'A5雙拼':kind==='landscape'?'A4橫式':'A4直式'}`;}
+const font=noHeader?expandedFont:fallbackFont;const grid=document.createElement('div');grid.className='grid';grid.style.gridTemplateColumns=`repeat(${columns},1fr)`;grid.style.gridTemplateRows=`repeat(${rows},1fr)`;grid.style.setProperty('--number-size',font+'px');const frag=document.createDocumentFragment();const nums=currentNumbers(index,count),total=columns*rows,pad=Math.max(2,String(count).length);for(let j=0;j<total;j++){const cell=document.createElement('div');cell.className='cell'+(j>=count?' empty':'');cell.textContent=j<count?String(nums[j]).padStart(pad,'0'):'';frag.appendChild(cell)}grid.appendChild(frag);const wrap=document.createElement('div');wrap.className='grid-wrap';wrap.appendChild(grid);const container=document.createElement('div');container.className=(kind==='dual'?'panel':'content')+(els.headerType.value==='none'?' no-header':'');const src=headerSrc();if(els.headerType.value==='design'){container.appendChild(createDesignedHeader(index,count));}else if(src){const h=document.createElement('div');h.className='header-wrap';if(src){const img=document.createElement('img');img.className='header-image';img.src=src;img.alt='刮紙表首';h.appendChild(img);if(els.headerType.value==='original'&&!els.smallPrize.checked&&!els.freeOrder.checked){const mask=document.createElement('div');mask.className='free-order-mask';mask.setAttribute('aria-hidden','true');h.appendChild(mask)}}else{h.style.height='0'}const add=(cls,str)=>{const tag=document.createElement('span');tag.className='header-tag '+cls;tag.textContent=str;h.appendChild(tag)};if(src&&els.showCount.checked)add('left',`${count}抽`);if(src&&els.showCode.checked)add('right',`${dateCode()}${String(clamp(els.serial.value,1,999999,1)+index).padStart(3,'0')}`);container.appendChild(h)}container.appendChild(wrap);return container}
+function generate({reshuffle=true}={}){if(reshuffle)currentDraws.clear();ui();saveSettings();const count=clamp(els.count.value,1,999,40),pages=clamp(els.pages.value,1,100,1),kind=els.format.value;const container=$('sheets');container.replaceChildren();const batch=document.createDocumentFragment();for(let i=0;i<pages;i++){const sheet=document.createElement('section');sheet.className='sheet '+kind;if(kind==='dual'){sheet.appendChild(panel(i*2,kind));sheet.appendChild(panel(i*2+1,kind))}else sheet.appendChild(panel(i,kind));batch.appendChild(sheet)}container.appendChild(batch);const units=pages*(kind==='dual'?2:1);$('summary').textContent=`${pages} 張 A4 ｜ ${units} 份刮紙 ｜每份 ${count} 抽`;document.title=`(${count})刮-${dateCode()}-${kind==='dual'?'A5雙拼':kind==='landscape'?'A4橫式':'A4直式'}`;}
 function setStatus(msg){$('status').textContent=msg}
 function updateSerial(v){storage.set(serialKey(),v);els.serial.value=v}
-function printSheets(){if(els.headerType.value==='custom'&&!customUrl){alert('請先上傳自訂表首圖片。');return}generate();printStart=clamp(els.serial.value,1,999999,1);printUnits=clamp(els.pages.value,1,100,1)*(els.format.value==='dual'?2:1);preparedPrint=true;printStarted=false;setTimeout(()=>{printStarted=true;window.print()},160)}
-window.addEventListener('beforeprint',()=>{if(!preparedPrint)generate()});window.addEventListener('afterprint',()=>{if(preparedPrint&&printStarted){const next=printStart+printUnits;updateSerial(next);setStatus(`已將下次流水號更新至 ${String(next).padStart(3,'0')}（若取消列印，請手動改回）。`);preparedPrint=false;printStarted=false;generate()}});
+function printSheets(){if(els.headerType.value==='custom'&&!customUrl){alert('請先上傳自訂表首圖片。');return}generate({reshuffle:false});printStart=clamp(els.serial.value,1,999999,1);printUnits=clamp(els.pages.value,1,100,1)*(els.format.value==='dual'?2:1);preparedPrint=true;printStarted=false;setTimeout(()=>{printStarted=true;window.print()},160)}
+window.addEventListener('beforeprint',()=>{if(!preparedPrint)generate({reshuffle:false})});window.addEventListener('afterprint',()=>{if(preparedPrint&&printStarted){const next=printStart+printUnits;updateSerial(next);setStatus(`已將下次流水號更新至 ${String(next).padStart(3,'0')}（若取消列印，請手動改回）。`);preparedPrint=false;printStarted=false;generate({reshuffle:false})}});
 $('print').onclick=printSheets;$('shuffle').onclick=()=>{generate();setStatus('已重新隨機排列所有號碼。')};$('refresh').onclick=()=>{generate();setStatus('已更新預覽。')};$('reset').onclick=()=>{if(confirm(`確定重設今天 ${dateCode()} 的流水號為 001？`)){updateSerial(1);generate();setStatus('今天的流水號已重設。')}};
-els.headerFile.addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(!['image/png','image/jpeg','image/webp','image/gif'].includes(f.type)){alert('請選擇 PNG、JPG、WebP 或 GIF 圖片。');return}if(customUrl)URL.revokeObjectURL(customUrl);customUrl=URL.createObjectURL(f);$('fileStatus').textContent='已選擇自訂圖片';setStatus('已更換自訂表首');generate()});$('clearCustom').onclick=()=>{if(customUrl)URL.revokeObjectURL(customUrl);customUrl=null;els.headerFile.value='';$('fileStatus').textContent='尚未上傳';setStatus('已移除自訂表首');generate()};
+/* 本機圖片保存：IndexedDB 專門儲存上傳的圖片 Blob，僅限同一瀏覽器同一來源。 */
+const IMG_DB='kuji_header_uploads_v1',IMG_STORE='images';
+function openImgDB(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window))return reject(new Error('瀏覽器未提供 IndexedDB'));
+ const req=indexedDB.open(IMG_DB,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(IMG_STORE))db.createObjectStore(IMG_STORE)};
+ req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('無法開啟圖片儲存空間'));req.onblocked=()=>reject(new Error('圖片儲存空間被其他分頁占用'));});}
+async function putImg(key,blob){const db=await openImgDB();try{await new Promise((res,rej)=>{const tx=db.transaction(IMG_STORE,'readwrite');tx.objectStore(IMG_STORE).put(blob,key);tx.oncomplete=res;tx.onerror=()=>rej(tx.error||new Error('無法儲存'));tx.onabort=()=>rej(tx.error||new Error('儲存取消'));});}finally{db.close()}}
+async function getImg(key){const db=await openImgDB();try{return await new Promise((res,rej)=>{const tx=db.transaction(IMG_STORE,'readonly');const q=tx.objectStore(IMG_STORE).get(key);q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error);});}finally{db.close()}}
+async function deleteImg(key){const db=await openImgDB();try{await new Promise((res,rej)=>{const tx=db.transaction(IMG_STORE,'readwrite');tx.objectStore(IMG_STORE).delete(key);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error);});}finally{db.close()}}
+function replaceCustomBlob(blob){if(customUrl)URL.revokeObjectURL(customUrl);customUrl=blob?URL.createObjectURL(blob):null;$('fileStatus').textContent=blob?'已儲存在此瀏覽器':'尚未上傳'}
+function replaceLogoBlob(blob){if(designLogoUrl)URL.revokeObjectURL(designLogoUrl);designLogoUrl=blob?URL.createObjectURL(blob):null;$('designLogoStatus').textContent=blob?'已儲存在此瀏覽器':'未設定'}
+async function restoreImages(){const results=await Promise.allSettled([getImg('customHeader'),getImg('designLogo')]);
+ if(results[0].status==='fulfilled'&&results[0].value instanceof Blob)replaceCustomBlob(results[0].value);
+ if(results[1].status==='fulfilled'&&results[1].value instanceof Blob)replaceLogoBlob(results[1].value);
+ if(results.some(r=>r.status==='rejected'))setStatus('圖片無法從瀏覽器儲存空間讀取；請確認不是無痕模式，或重新上傳。');
+ if(els.headerType.value==='custom'&&!customUrl){els.headerType.value='original';setStatus('先前自訂表首圖片無法讀取，已切回失控表首。')}
+ generate({reshuffle:false});}
+els.headerFile.addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(!['image/png','image/jpeg','image/webp','image/gif'].includes(f.type)){alert('請選擇 PNG、JPG、WebP 或 GIF 圖片。');return}replaceCustomBlob(f);setStatus('已更換自訂表首，正在儲存到瀏覽器…');generate();putImg('customHeader',f).then(()=>setStatus('自訂表首已保存在此瀏覽器，下次開啟會自動載入。')).catch(()=>setStatus('無法永久儲存自訂表首；本次仍可使用。請檢查瀏覽器儲存權限。'))});$('clearCustom').onclick=()=>{replaceCustomBlob(null);els.headerFile.value='';setStatus('已移除自訂表首');generate();deleteImg('customHeader').catch(()=>setStatus('圖片已從畫面移除，但瀏覽器儲存資料清除失敗。'))};
 for(const [key,el]of Object.entries(els)){if(key==='headerFile')continue;const ev=el.type==='checkbox'||el.tagName==='SELECT'?'change':'input';el.addEventListener(ev,()=>{if(key==='serial')storage.set(serialKey(),els.serial.value);generate()})}
-loadSettings();if($("fileStatus"))$("fileStatus").textContent=customUrl?"已選擇自訂圖片":"尚未上傳";generate();
+
+/* 設計器：可編輯文字由 textContent 輸出，Logo 以物件 URL 預覽 */
+const designFields=['designTitle','designNotice','designLeft','designRight','designVersion','designLogoWidth','designTitleSize','designHeight'];
+let designLogoUrl=null;
+const designStorageKey='kuji_design_editor_v1';
+function loadDesign(){try{const d=JSON.parse(storage.get(designStorageKey)||'{}');for(const id of designFields){if(Object.prototype.hasOwnProperty.call(d,id)&&$(id))$(id).value=d[id]}}catch{}}
+function saveDesign(){const d={};for(const id of designFields)d[id]=$(id).value;storage.set(designStorageKey,JSON.stringify(d));}
+function designValue(id){return ($(id).value||'').slice(0,200)}
+function createDesignedHeader(index,count){
+ const h=document.createElement('div');h.className='header-wrap designed-header';
+ const ht=clamp($('designHeight').value,15,70,34),lw=clamp($('designLogoWidth').value,0,45,18),fs=clamp($('designTitleSize').value,12,90,32);
+ h.style.setProperty('--design-h',ht+'mm');h.style.setProperty('--logo-w',lw+'%');h.style.setProperty('--design-title-size',fs+'px');
+ const top=document.createElement('div');top.className='design-top';
+ const logo=document.createElement('div');logo.className='design-logo';if(designLogoUrl){const img=document.createElement('img');img.src=designLogoUrl;img.alt='左側Logo';logo.appendChild(img)}
+ const center=document.createElement('div');center.className='design-center';center.textContent=designValue('designTitle');
+ const notice=document.createElement('div');notice.className='design-notice';notice.textContent=designValue('designNotice');
+ top.append(logo,center,notice);
+ const rule=document.createElement('div');rule.className='design-rule';
+ const bottom=document.createElement('div');bottom.className='design-bottom';
+ for(const [cls,id] of [['design-version','designVersion'],['design-left','designLeft'],['design-right','designRight']]){const d=document.createElement('div');d.className=cls;d.textContent=designValue(id);bottom.appendChild(d)}
+ h.append(top,rule,bottom);
+ const add=(cls,str)=>{const el=document.createElement('span');el.className='header-tag '+cls;el.textContent=str;h.appendChild(el)};
+ if(els.showCount.checked)add('left',count+'抽');
+ if(els.showCode.checked)add('right',dateCode()+String(clamp(els.serial.value,1,999999,1)+index).padStart(3,'0'));
+ return h;
+}
+function setDesignPreset(type){
+ const p=type==='grid'?{designTitle:'',designNotice:'請勿偷刮多刮 獎品皆現況出',designLeft:'賞項',designRight:'中獎號碼',designVersion:'A版',designHeight:'34'}:{designTitle:'夾一刮一 A,B版選一版刮',designNotice:'請勿偷刮多刮｜獎品皆現況出',designLeft:'賞項',designRight:'中獎號碼',designVersion:'A版',designHeight:'34'};
+ for(const [k,v]of Object.entries(p))$(k).value=v;saveDesign();generate();
+}
+for(const id of designFields)$(id).addEventListener('input',()=>{saveDesign();generate()});
+$('designLogoFile').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(!['image/png','image/jpeg','image/webp','image/gif'].includes(f.type)){alert('請上傳 PNG、JPG、WebP 或 GIF 圖片');return}replaceLogoBlob(f);generate();setStatus('正在保存 Logo…');putImg('designLogo',f).then(()=>setStatus('Logo 已保存在此瀏覽器。')).catch(()=>setStatus('Logo 儲存失敗，本次仍可使用。'))});
+$('designClearLogo').onclick=()=>{replaceLogoBlob(null);$('designLogoFile').value='';generate();deleteImg('designLogo').catch(()=>setStatus('Logo 已從畫面移除，但本機儲存資料清除失敗。'))};
+$('designPresetHS').onclick=()=>setDesignPreset('hs');$('designPresetGrid').onclick=()=>setDesignPreset('grid');
+$('designReset').onclick=()=>{for(const [k,v]of Object.entries({designTitle:'夾一刮一 A,B版選一版刮',designNotice:'請勿偷刮多刮｜獎品皆現況出',designLeft:'賞項',designRight:'中獎號碼',designVersion:'A版',designLogoWidth:'18',designTitleSize:'32',designHeight:'34'}))$(k).value=v;saveDesign();generate()};
+
+loadDesign();loadSettings();generate({reshuffle:false});restoreImages();
 </script></body></html>
